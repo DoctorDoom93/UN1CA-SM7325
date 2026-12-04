@@ -171,7 +171,7 @@ jobs:
         run: ./scripts/release_rom.sh
         
       - name: Upload ROM to PixelDrain
-        if: ${{ inputs.upload && secrets.PIXELDRAIN_API_KEY != '' }}
+        if: ${{ inputs.upload && env.PIXELDRAIN_API_KEY != '' }}
         env:
           PIXELDRAIN_API_KEY: ${{ secrets.PIXELDRAIN_API_KEY }}
         run: |
