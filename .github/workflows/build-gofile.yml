@@ -6,7 +6,7 @@ on:
       device:
         description: "Device Codename (e.g. m51)"
         required: true
-        default: "m51"
+        default: "m52xq"
         type: string
       build_type:
         description: "ROM Variant"
