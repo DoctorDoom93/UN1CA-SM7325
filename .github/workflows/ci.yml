@@ -6,7 +6,7 @@ on:
       device:
         description: "Device Codename"
         required: true
-        default: "m51"
+        default: "m52xq"
         type: string
       incremental_ota:
         description: "Build Incremental OTA"
