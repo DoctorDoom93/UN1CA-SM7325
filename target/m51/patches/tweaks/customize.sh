@@ -118,9 +118,11 @@ if [ -f "$WORK_DIR/system/system/etc/ueventd.rc" ]; then
         sed -i '1iimport /vendor/ueventd.rc' "$WORK_DIR/system/system/etc/ueventd.rc"
     fi
     if [ -f "$WORK_DIR/vendor/ueventd.rc" ] && ! grep -q "/dev/kgsl-3d0" "$WORK_DIR/system/system/etc/ueventd.rc"; then
-        echo "" >> "$WORK_DIR/system/system/etc/ueventd.rc"
-        echo "# Qualcomm SM7150 hardware permissions imported from vendor" >> "$WORK_DIR/system/system/etc/ueventd.rc"
-        cat "$WORK_DIR/vendor/ueventd.rc" >> "$WORK_DIR/system/system/etc/ueventd.rc"
+        {
+            echo ""
+            echo "# Qualcomm SM7150 hardware permissions imported from vendor"
+            cat "$WORK_DIR/vendor/ueventd.rc"
+        } >> "$WORK_DIR/system/system/etc/ueventd.rc"
     fi
 fi
 
@@ -134,11 +136,13 @@ fi
 
 if [ -f "$WORK_DIR/system/system/etc/init/surfaceflinger.rc" ]; then
     if ! grep -q "chmod 0666 /dev/kgsl-3d0" "$WORK_DIR/system/system/etc/init/surfaceflinger.rc"; then
-        echo "" >> "$WORK_DIR/system/system/etc/init/surfaceflinger.rc"
-        echo "on early-boot" >> "$WORK_DIR/system/system/etc/init/surfaceflinger.rc"
-        echo "    chmod 0666 /dev/kgsl-3d0" >> "$WORK_DIR/system/system/etc/init/surfaceflinger.rc"
-        echo "    chown system graphics /dev/kgsl-3d0" >> "$WORK_DIR/system/system/etc/init/surfaceflinger.rc"
-        echo "    restorecon /dev/kgsl-3d0" >> "$WORK_DIR/system/system/etc/init/surfaceflinger.rc"
+        {
+            echo ""
+            echo "on early-boot"
+            echo "    chmod 0666 /dev/kgsl-3d0"
+            echo "    chown system graphics /dev/kgsl-3d0"
+            echo "    restorecon /dev/kgsl-3d0"
+        } >> "$WORK_DIR/system/system/etc/init/surfaceflinger.rc"
     fi
 fi
 LOG_STEP_OUT
