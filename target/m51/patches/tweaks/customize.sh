@@ -183,7 +183,7 @@ fi
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Restoring authentic Samsung platform priv-apps"
-FW_S23_SRC="$(ls -d "${FW_DIR:-$SRC_DIR/out/fw}"/SM-S911B* 2>/dev/null | head -n 1)"
+FW_S23_SRC="$(find "${FW_DIR:-$SRC_DIR/out/fw}" -maxdepth 1 -type d -name "SM-S911B*" 2>/dev/null | head -n 1)"
 if [ -d "$FW_S23_SRC" ]; then
     for apk_rel in \
         "system/system/priv-app/Telecom/Telecom.apk" \
@@ -354,11 +354,11 @@ for sysui_perm in "$WORK_DIR/system_ext/etc/permissions/com.android.systemui.xml
         sed -i '/<privapp-permissions package="com.android.systemui">/a \        <permission name="com.samsung.android.smartsuggestions.permission.BIND_GENUI_SERVICE"\/>' "$sysui_perm"
     fi
 done
-for aod_perm in "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.app.aodservice.xml"; do
-    if [ -f "$aod_perm" ] && ! grep -q "BIND_GENUI_SERVICE" "$aod_perm"; then
-        sed -i '/<privapp-permissions package="com.samsung.android.app.aodservice">/a \       <permission name="com.samsung.android.smartsuggestions.permission.BIND_GENUI_SERVICE"\/>\n       <permission name="com.samsung.android.smartsuggestions.search.permission.READ"\/>\n       <permission name="com.samsung.android.smartsuggestions.search.permission.WRITE"\/>\n       <permission name="com.samsung.android.smartsuggestions.search.permission.UPDATE_INDEX"\/>' "$aod_perm"
-    fi
-done
+
+aod_perm="$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.app.aodservice.xml"
+if [ -f "$aod_perm" ] && ! grep -q "BIND_GENUI_SERVICE" "$aod_perm"; then
+    sed -i '/<privapp-permissions package="com.samsung.android.app.aodservice">/a \       <permission name="com.samsung.android.smartsuggestions.permission.BIND_GENUI_SERVICE"\/>\n       <permission name="com.samsung.android.smartsuggestions.search.permission.READ"\/>\n       <permission name="com.samsung.android.smartsuggestions.search.permission.WRITE"\/>\n       <permission name="com.samsung.android.smartsuggestions.search.permission.UPDATE_INDEX"\/>' "$aod_perm"
+fi
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Adding Moments (Personal Data Engine) from pa2qxxx"
