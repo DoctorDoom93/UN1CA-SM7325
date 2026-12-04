@@ -62,7 +62,7 @@ jobs:
           retain: 'compiler_cmake'
 
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: 'recursive'
           fetch-depth: 1
