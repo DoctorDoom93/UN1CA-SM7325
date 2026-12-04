@@ -96,40 +96,46 @@ unset VER TARGET_FW_DIR SYS_EXT_WORK SYS_EXT_FW CANDIDATE SELINUX_DIRS D CIL_FIL
 
 LOG_STEP_IN "- Adding keymaster, vaultkeeper and surfaceflinger graphics permissions"
 if [ -f "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil" ]; then
-    echo "(allow vaultkeeperd block_device (lnk_file (read getattr open)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow keystore hal_keymaster_default (binder (call transfer)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow hal_keymaster_default keystore (binder (transfer)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow surfaceflinger kgsl_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow surfaceflinger gpu_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow surfaceflinger ion_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow surfaceflinger vendor_sysfs_kgsl (dir (ioctl read getattr lock open watch watch_reads search)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow surfaceflinger vendor_sysfs_kgsl (file (ioctl read write getattr lock map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow surfaceflinger vendor_sysfs_kgsl (lnk_file (ioctl read getattr lock map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow hal_camera_default kgsl_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow hal_camera_default gpu_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow hal_camera_default ion_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow hal_camera_default vendor_sysfs_kgsl (dir (ioctl read getattr lock open watch watch_reads search)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow hal_camera_default vendor_sysfs_kgsl (file (ioctl read write getattr lock map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow system_app_30_0 logpersistd_logging_prop_30_0 (property_service (set)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow system_app_30_0 logd_prop_30_0 (property_service (set)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow samsungpowersoundplay audio_service (service_manager (find)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow samsungpowersoundplay audioserver (binder (call transfer)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-    echo "(allow audioserver samsungpowersoundplay (binder (transfer)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+    cat << 'EOF' >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+(allow vaultkeeperd block_device (lnk_file (read getattr open)))
+(allow keystore hal_keymaster_default (binder (call transfer)))
+(allow hal_keymaster_default keystore (binder (transfer)))
+(allow surfaceflinger kgsl_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
+(allow surfaceflinger gpu_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
+(allow surfaceflinger ion_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
+(allow surfaceflinger vendor_sysfs_kgsl (dir (ioctl read getattr lock open watch watch_reads search)))
+(allow surfaceflinger vendor_sysfs_kgsl (file (ioctl read write getattr lock map open watch watch_reads)))
+(allow surfaceflinger vendor_sysfs_kgsl (lnk_file (ioctl read getattr lock map open watch watch_reads)))
+(allow hal_camera_default kgsl_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
+(allow hal_camera_default gpu_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
+(allow hal_camera_default ion_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
+(allow hal_camera_default vendor_sysfs_kgsl (dir (ioctl read getattr lock open watch watch_reads search)))
+(allow hal_camera_default vendor_sysfs_kgsl (file (ioctl read write getattr lock map open watch watch_reads)))
+(allow system_app_30_0 logpersistd_logging_prop_30_0 (property_service (set)))
+(allow system_app_30_0 logd_prop_30_0 (property_service (set)))
+(allow samsungpowersoundplay audio_service (service_manager (find)))
+(allow samsungpowersoundplay audioserver (binder (call transfer)))
+(allow audioserver samsungpowersoundplay (binder (transfer)))
+EOF
 fi
 if [ -f "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil" ]; then
-    echo "(allow system_app logpersistd_logging_prop (property_service (set)))" >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
-    echo "(allow system_app logd_prop (property_service (set)))" >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+    cat << 'EOF' >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+(allow system_app logpersistd_logging_prop (property_service (set)))
+(allow system_app logd_prop (property_service (set)))
+EOF
 fi
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Adding GPU and ION device contexts to plat_file_contexts"
 if [ -f "$WORK_DIR/system/system/etc/selinux/plat_file_contexts" ]; then
     if ! grep -q "/dev/kgsl-3d0" "$WORK_DIR/system/system/etc/selinux/plat_file_contexts"; then
-        echo "/dev/kgsl-3d0            u:object_r:gpu_device:s0" >> "$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
-        echo "/dev/kgsl                u:object_r:gpu_device:s0" >> "$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
-        echo "/dev/kgsl-[0-9a-z]*      u:object_r:gpu_device:s0" >> "$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
-        echo "/dev/ion                 u:object_r:ion_device:s0" >> "$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
-        echo "/dev/genlock             u:object_r:gpu_device:s0" >> "$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
+        cat << 'EOF' >> "$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
+/dev/kgsl-3d0            u:object_r:gpu_device:s0
+/dev/kgsl                u:object_r:gpu_device:s0
+/dev/kgsl-[0-9a-z]*      u:object_r:gpu_device:s0
+/dev/ion                 u:object_r:ion_device:s0
+/dev/genlock             u:object_r:gpu_device:s0
+EOF
     fi
 fi
 LOG_STEP_OUT
