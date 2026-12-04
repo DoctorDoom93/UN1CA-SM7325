@@ -37,7 +37,7 @@ EVAL "sed -i '/<name>vendor\.samsung\.hardware\.biometrics\.face<\/name>/,/<\/ha
         <version>3.0</version>
     /<fqname>@2\.0::ISehBiometricsFace\/default<\/fqname>/a\\
         <fqname>@3.0::ISehBiometricsFace/default</fqname>
-}' "$WORK_DIR/vendor/etc/vintf/manifest.xml""
+}' \"$WORK_DIR/vendor/etc/vintf/manifest.xml\""
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Adding a73xqxx light blobs"
